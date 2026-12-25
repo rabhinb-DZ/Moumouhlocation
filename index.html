@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <meta name="theme-color" content="#070908">
+  <title>MOUMOUH LOCATION — Louez. Roulez. Profitez.</title>
+  <meta name="description" content="Louez votre voiture en quelques clics avec MOUMOUH LOCATION. Geely Binyue & Livan X3 Pro disponibles sur demande via WhatsApp.">
+  <meta property="og:title" content="MOUMOUH LOCATION — Louez. Roulez. Profitez.">
+  <meta property="og:description" content="Découvrez nos véhicules et réservez directement sur WhatsApp.">
+  <meta property="og:image" content="assets/geely-binyue-exterieur.webp">
+  <style>
+    :root {
+      --bg: #070908;
+      --surface: #111812;
+      --surface-2: #162119;
+      --g: #00bd70;
+      --y: #e4d32b;
+      --text: #f7faf7;
+      --muted: #a4b3a8;
+      --line: #233227;
+      --wa: #25D366;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: #030403;
+      color: var(--text);
+      font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg);
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 92px;
+      box-shadow: 0 0 60px rgba(0, 189, 112, 0.08);
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Profile Header (Link-in-bio style) */
+    .hero-banner {
+      height: 165px;
+      background: linear-gradient(180deg, rgba(7,9,8,0.2) 0%, var(--bg) 100%),
+                  url('assets/geely-binyue-exterieur.webp') center 55%/cover no-repeat;
+      position: relative;
+    }
+    .profile {
+      padding: 0 20px;
+      margin-top: -54px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .avatar-ring {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--y), var(--g));
+      box-shadow: 0 8px 24px rgba(0, 189, 112, 0.25);
+    }
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0c120e;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 8px;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .profile h1 {
+      font-size: 22px;
+      margin: 0 0 4px;
+      letter-spacing: 0.4px;
+    }
+    .tagline {
+      font-size: 13px;
+      color: var(--y);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .bio {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 auto 16px;
+      max-width: 340px;
+    }
+
+    /* Quick Action Pills */
+    .quick-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 0 18px 18px;
+    }
+    .pill-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .pill-btn:active { transform: scale(0.97); }
+    .pill-btn.primary {
+      background: linear-gradient(100deg, var(--y), var(--g));
+      color: #07110b;
+      border: 0;
+    }
+
+    /* Highlights / Stories Row */
+    .stories {
+      display: flex;
+      gap: 14px;
+      padding: 4px 18px 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .stories::-webkit-scrollbar { display: none; }
+    .story {
+      flex: 0 0 auto;
+      width: 72px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .story-circle {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 6px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 2px solid var(--g);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    /* Section Titles */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 8px 18px 12px;
+    }
+    .sec-head h2 {
+      font-size: 17px;
+      margin: 0;
+    }
+    .sec-head span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Vehicle Cards (Social Feed Style) */
+    .feed {
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+    .photo-btn {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      padding: 0;
+      border: 0;
+      background: #f4f4f4;
+      display: block;
+      cursor: zoom-in;
+    }
+    .photo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(7, 9, 8, 0.85);
+      color: var(--y);
+      border: 1px solid rgba(228, 211, 43, 0.45);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.5px;
+    }
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(7, 9, 8, 0.8);
+      color: #fff;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+    .card-body {
+      padding: 16px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 19px;
+    }
+    .card-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .price-pill {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--g);
+      background: rgba(0, 189, 112, 0.12);
+      border: 1px solid rgba(0, 189, 112, 0.3);
+      padding: 5px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0 14px;
+    }
+    .chip {
+      font-size: 11px;
+      color: #d6e2d9;
+      background: #0c120e;
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+    .btn-block {
+      width: 100%;
+      display: block;
+      text-align: center;
+      padding: 13px;
+      border-radius: 14px;
+      background: linear-gradient(100deg, var(--y), var(--g));
+      color: #07110b;
+      font-weight: 800;
+      font-size: 14px;
+      border: 0;
+      cursor: pointer;
+    }
+    details.specs-box {
+      border-top: 1px solid var(--line);
+      padding: 12px 16px;
+      font-size: 12.5px;
+      color: #c8d3cb;
+    }
+    details.specs-box summary {
+      color: var(--g);
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.specs-box summary::-webkit-details-marker { display: none; }
+    details.specs-box h4 { color: var(--y); margin: 12px 0 4px; font-size: 12.5px; }
+    details.specs-box ul { margin: 0; padding-left: 18px; }
+    .note { color: var(--muted); font-size: 11.5px; margin-top: 10px; }
+
+    /* Booking Form Card */
+    .booking-card {
+      margin: 22px 18px 0;
+      padding: 20px 16px;
+      background: var(--surface-2);
+      border: 1px solid #285139;
+      border-radius: 22px;
+    }
+    .booking-card h2 { margin: 0 0 4px; font-size: 19px; }
+    .booking-card > p { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-size: 11.5px;
+      color: #c4cec7;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #34463a;
+      background: #080d0a;
+      color: #fff;
+      font: inherit;
+      font-size: 14px;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 26px 18px 16px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    footer img { width: 150px; margin-bottom: 8px; opacity: 0.9; }
+
+    /* Sticky Bottom WhatsApp Bar */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      padding: 12px 16px;
+      background: rgba(7, 9, 8, 0.92);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+    .wa-sticky {
+      flex: 1;
+      text-align: center;
+      padding: 13px;
+      border-radius: 14px;
+      background: var(--wa);
+      color: #052010;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .res-sticky {
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(0, 0, 0, 0.96);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 85vh; object-fit: contain; }
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid #ffffff55;
+      background: #111;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    body.lightbox-active { overflow: hidden; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Banner & Bio -->
+    <div class="hero-banner"></div>
+    <header class="profile">
+      <div class="avatar-ring">
+        <div class="avatar">
+          <img src="assets/logo-moumouh-location.webp" alt="Moumouh Location">
+        </div>
+      </div>
+      <h1>MOUMOUH LOCATION</h1>
+      <div class="tagline">Louez. Roulez. Profitez.</div>
+      <p class="bio">Location de véhicules simple, rapide et flexible. Choisissez votre SUV et réservez en 1 clic sur WhatsApp.</p>
+    </header>
+
+    <!-- Main Social Buttons -->
+    <div class="quick-links">
+      <a class="pill-btn primary" href="https://wa.me/213799915830" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="pill-btn" href="#reservation">📅 Réserver</a>
+      <a class="pill-btn" href="tel:+213799915830">📞 Appeler</a>
+      <a class="pill-btn" href="#vehicules">🚗 Véhicules</a>
+    </div>
+
+    <!-- Highlights / Stories -->
+    <div class="stories" aria-label="Points forts">
+      <div class="story"><div class="story-circle">⚡</div><span>Rapide</span></div>
+      <div class="story"><div class="story-circle">📅</div><span>Flexible</span></div>
+      <div class="story"><div class="story-circle">🛡️</div><span>Fiable</span></div>
+      <div class="story"><div class="story-circle">💬</div><span>Direct</span></div>
+      <div class="story"><div class="story-circle">🚗</div><span>2 SUV</span></div>
+    </div>
+
+    <!-- Vehicles Feed -->
+    <section id="vehicules">
+      <div class="sec-head">
+        <h2>Nos véhicules</h2>
+        <span>2 modèles disponibles*</span>
+      </div>
+      <div class="feed">
+        <!-- Geely Binyue -->
+        <article class="card">
+          <button class="photo-btn photo-open" type="button" aria-label="Agrandir le Geely Binyue">
+            <img src="assets/geely-binyue-exterieur.webp" alt="Geely Binyue gris">
+            <span class="badge">DISPONIBILITÉ À CONFIRMER</span>
+            <span class="zoom-hint">⤢ Zoom</span>
+          </button>
+          <div class="card-body">
+            <div class="card-top">
+              <div>
+                <h3>Geely Binyue</h3>
+                <div class="card-sub">SUV — confort &amp; polyvalence</div>
+              </div>
+              <span class="price-pill">Sur demande</span>
+            </div>
+            <div class="chips">
+              <span class="chip">Essence 1.5L</span>
+              <span class="chip">Boîte manuelle*</span>
+              <span class="chip">5 places</span>
+              <span class="chip">Écran 8"*</span>
+            </div>
+            <a class="btn-block" href="#reservation" data-car="Geely Binyue">Demander ce véhicule →</a>
+          </div>
+          <details class="specs-box">
+            <summary><span>Voir la fiche technique</span><span>▾</span></summary>
+            <h4>Moteur et performances</h4>
+            <ul>
+              <li>Essence 1,5 L atmosphérique — 1 499 cm³ (4 cyl., 16 soupapes)</li>
+              <li>Puissance : 126 ch (93 kW)* ; couple : 152 Nm*</li>
+            </ul>
+            <h4>Transmission et capacité</h4>
+            <ul>
+              <li>Boîte manuelle 5 rapports*, traction avant*</li>
+              <li>Conso. WLTC : 6,46 L/100 km* ; réservoir : 45 L*</li>
+              <li>4 330 × 1 800 × 1 609 mm* ; 5 portes / 5 places ; coffre 545 L*</li>
+            </ul>
+            <h4>Équipements mentionnés</h4>
+            <ul>
+              <li>Écran multimédia 8", Bluetooth, caméra de recul*</li>
+              <li>Régulateur, climatisation manuelle, vitres électriques*</li>
+              <li>Airbags, ABS, contrôle pression des pneus, ISOFIX*</li>
+            </ul>
+            <p class="note">* Données indicatives à confirmer selon le véhicule exact.</p>
+          </details>
+        </article>
+
+        <!-- Livan X3 Pro -->
+        <article class="card">
+          <button class="photo-btn photo-open" type="button" aria-label="Agrandir le Livan X3 Pro">
+            <img src="assets/livan-x3-pro-exterieur.webp" alt="Livan X3 Pro blanc">
+            <span class="badge">DISPONIBILITÉ À CONFIRMER</span>
+            <span class="zoom-hint">⤢ Zoom</span>
+          </button>
+          <div class="card-body">
+            <div class="card-top">
+              <div>
+                <h3>Livan X3 Pro</h3>
+                <div class="card-sub">SUV compact — pratique au quotidien</div>
+              </div>
+              <span class="price-pill">Sur demande</span>
+            </div>
+            <div class="chips">
+              <span class="chip">Essence 1.5L</span>
+              <span class="chip">103 ch*</span>
+              <span class="chip">Coffre 400 L*</span>
+              <span class="chip">Écran 8"*</span>
+            </div>
+            <a class="btn-block" href="#reservation" data-car="Livan X3 Pro">Demander ce véhicule →</a>
+          </div>
+          <details class="specs-box">
+            <summary><span>Voir la fiche technique</span><span>▾</span></summary>
+            <h4>Moteur et transmission</h4>
+            <ul>
+              <li>Essence 1,5 L atmosphérique, 4 cylindres (~103 ch)</li>
+              <li>Boîte manuelle 5 rapports ou CVT selon version ; traction avant</li>
+            </ul>
+            <h4>Dimensions et capacité</h4>
+            <ul>
+              <li>Longueur ~4,00 m ; largeur 1,76 m ; hauteur 1,57 m</li>
+              <li>Coffre : 400 L (jusqu'à ~1 000 L banquette rabattue)</li>
+            </ul>
+            <h4>Équipements typiques</h4>
+            <ul>
+              <li>Écran tactile 8", caméra et radars de recul</li>
+              <li>Jantes 16", sellerie similicuir, régulateur de vitesse</li>
+            </ul>
+            <p class="note">Fiche indicative à confirmer selon la version proposée.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section class="booking-card" id="reservation">
+      <h2>Réservation rapide</h2>
+      <p>Remplissez ce formulaire pour envoyer votre demande pré-remplie sur WhatsApp.</p>
+      <form id="bookingForm" class="form-grid">
+        <div>
+          <label for="name">Nom et prénom *</label>
+          <input id="name" required autocomplete="name" placeholder="Votre nom">
+        </div>
+        <div>
+          <label for="phone">Téléphone *</label>
+          <input id="phone" required type="tel" autocomplete="tel" placeholder="07...">
+        </div>
+        <div>
+          <label for="vehicle">Véhicule *</label>
+          <select id="vehicle" required>
+            <option value="">Sélectionner</option>
+            <option>Geely Binyue</option>
+            <option>Livan X3 Pro</option>
+            <option>Autre / à conseiller</option>
+          </select>
+        </div>
+        <div>
+          <label for="pickup">Lieu de départ</label>
+          <input id="pickup" placeholder="Ville / adresse">
+        </div>
+        <div>
+          <label for="start">Début *</label>
+          <input id="start" type="date" required>
+        </div>
+        <div>
+          <label for="end">Fin *</label>
+          <input id="end" type="date" required>
+        </div>
+        <div class="full">
+          <label for="message">Message (facultatif)</label>
+          <textarea id="message" placeholder="Précisions sur votre demande..."></textarea>
+        </div>
+        <div class="full">
+          <button class="btn-block" type="submit">Envoyer sur WhatsApp →</button>
+          <p class="note" id="formNotice">Aucun paiement en ligne. WhatsApp : +213 799 915 830</p>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <img src="assets/logo-moumouh-location.webp" alt="Moumouh Location">
+      <div>© <span id="year"></span> MOUMOUH LOCATION — Louez. Roulez. Profitez.</div>
+      <div>Tarifs et disponibilités à confirmer auprès de l'agence.</div>
+    </footer>
+
+    <!-- Sticky Bottom Bar -->
+    <div class="sticky-cta">
+      <a class="wa-sticky" href="https://wa.me/213799915830" target="_blank" rel="noopener">💬 Contacter sur WhatsApp</a>
+      <a class="res-sticky" href="#reservation">Réserver</a>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="vehicleLightbox" role="dialog" aria-modal="true" aria-label="Photo du véhicule">
+    <button class="lightbox-close" type="button" aria-label="Fermer">×</button>
+    <img src="" alt="">
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const s = document.getElementById('start'), f = document.getElementById('end');
+    const today = new Date().toISOString().slice(0, 10);
+    s.min = today; f.min = today;
+    s.addEventListener('change', () => { f.min = s.value || today; if (f.value && f.value < s.value) f.value = s.value; });
+    document.querySelectorAll('[data-car]').forEach(a => a.addEventListener('click', () => {
+      document.getElementById('vehicle').value = a.dataset.car;
+    }));
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const n = document.getElementById('name').value.trim();
+      const p = document.getElementById('phone').value.trim();
+      const v = document.getElementById('vehicle').value;
+      const place = document.getElementById('pickup').value.trim();
+      const note = document.getElementById('formNotice');
+      if (f.value < s.value) {
+        note.textContent = 'La date de fin doit être postérieure ou égale à la date de début.';
+        return;
+      }
+      const msg = [
+        'Bonjour MOUMOUH LOCATION, je souhaite faire une demande de réservation :',
+        '',
+        `Nom : ${n}`,
+        `Téléphone : ${p}`,
+        `Véhicule : ${v}`,
+        `Lieu de prise en charge : ${place || 'Non précisé'}`,
+        `Début : ${s.value}`,
+        `Fin : ${f.value}`,
+        `Message : ${document.getElementById('message').value.trim() || 'Aucun'}`
+      ].join('\n');
+      note.textContent = 'Ouverture de WhatsApp pour envoyer votre demande.';
+      window.open('https://wa.me/213799915830?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+    });
+
+    const lightbox = document.getElementById('vehicleLightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.classList.remove('lightbox-active');
+      lightboxImg.src = '';
+    }
+    document.querySelectorAll('.photo-open').forEach(btn => btn.addEventListener('click', () => {
+      const img = btn.querySelector('img');
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
+      document.body.classList.add('lightbox-active');
+      lightbox.querySelector('.lightbox-close').focus();
+    }));
+    lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
+  </script>
+</body>
+</html>
