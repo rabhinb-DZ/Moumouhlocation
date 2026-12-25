@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
   <meta name="theme-color" content="#070908">
   <title>MOUMOUH LOCATION — Louez. Roulez. Profitez.</title>
-  <meta name="description" content="Louez votre voiture en quelques clics avec MOUMOUH LOCATION. Geely Binyue & Livan X3 Pro disponibles sur demande via WhatsApp.">
+  <meta name="description" content="Location de voitures à Béjaïa (Tiliouacadi Souk-oufla). Livraison aux aéroports de Béjaïa et Alger. Geely Binyue & Livan X3 Pro sur WhatsApp.">
   <meta property="og:title" content="MOUMOUH LOCATION — Louez. Roulez. Profitez.">
-  <meta property="og:description" content="Découvrez nos véhicules et réservez directement sur WhatsApp.">
+  <meta property="og:description" content="Agence à Béjaïa · Livraison aéroport Béjaïa & Alger · Réservation directe sur WhatsApp.">
   <meta property="og:image" content="assets/geely-binyue-exterieur.webp">
   <style>
     :root {
@@ -132,7 +132,7 @@
     .stories {
       display: flex;
       gap: 14px;
-      padding: 4px 18px 20px;
+      padding: 4px 18px 16px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -154,6 +154,38 @@
       display: grid;
       place-items: center;
       font-size: 22px;
+    }
+
+    /* Airport Delivery Banner */
+    .delivery-banner {
+      margin: 0 18px 20px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(0, 189, 112, 0.14), rgba(228, 211, 43, 0.08));
+      border: 1px solid rgba(0, 189, 112, 0.35);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .delivery-icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 12px;
+      background: rgba(0, 189, 112, 0.2);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+    .delivery-banner b {
+      display: block;
+      font-size: 13.5px;
+      color: var(--y);
+      margin-bottom: 2px;
+    }
+    .delivery-banner span {
+      font-size: 12.5px;
+      color: #dce6df;
     }
 
     /* Section Titles */
@@ -334,6 +366,50 @@
     }
     textarea { min-height: 76px; resize: vertical; }
 
+    /* Contact / Info Card */
+    .info-card {
+      margin: 20px 18px 0;
+      padding: 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+    }
+    .info-card h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .info-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 13.5px;
+    }
+    .info-row .ico {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+    .info-row small {
+      display: block;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+    .info-row a:hover {
+      color: var(--g);
+      text-decoration: underline;
+    }
+
     /* Footer */
     footer {
       text-align: center;
@@ -419,24 +495,33 @@
       </div>
       <h1>MOUMOUH LOCATION</h1>
       <div class="tagline">Louez. Roulez. Profitez.</div>
-      <p class="bio">Location de véhicules simple, rapide et flexible. Choisissez votre SUV et réservez en 1 clic sur WhatsApp.</p>
+      <p class="bio">Agence à Béjaïa · Livraison aux aéroports de Béjaïa et Alger. Réservez votre SUV en 1 clic sur WhatsApp.</p>
     </header>
 
     <!-- Main Social Buttons -->
     <div class="quick-links">
       <a class="pill-btn primary" href="https://wa.me/213799915830" target="_blank" rel="noopener">💬 WhatsApp</a>
       <a class="pill-btn" href="#reservation">📅 Réserver</a>
-      <a class="pill-btn" href="tel:+213799915830">📞 Appeler</a>
-      <a class="pill-btn" href="#vehicules">🚗 Véhicules</a>
+      <a class="pill-btn" href="tel:+213799915830">📞 0799 915 830</a>
+      <a class="pill-btn" href="#infos">📍 Agence</a>
     </div>
 
     <!-- Highlights / Stories -->
     <div class="stories" aria-label="Points forts">
+      <div class="story"><div class="story-circle">✈️</div><span>Aéroports</span></div>
       <div class="story"><div class="story-circle">⚡</div><span>Rapide</span></div>
       <div class="story"><div class="story-circle">📅</div><span>Flexible</span></div>
       <div class="story"><div class="story-circle">🛡️</div><span>Fiable</span></div>
       <div class="story"><div class="story-circle">💬</div><span>Direct</span></div>
-      <div class="story"><div class="story-circle">🚗</div><span>2 SUV</span></div>
+    </div>
+
+    <!-- Airport Delivery Service Banner -->
+    <div class="delivery-banner">
+      <div class="delivery-icon">✈️</div>
+      <div>
+        <b>Service de livraison aéroport</b>
+        <span>Prise en charge et livraison disponibles à l'aéroport de <strong>Béjaïa</strong> et à l'aéroport d'<strong>Alger</strong>.</span>
+      </div>
     </div>
 
     <!-- Vehicles Feed -->
@@ -561,8 +646,14 @@
           </select>
         </div>
         <div>
-          <label for="pickup">Lieu de départ</label>
-          <input id="pickup" placeholder="Ville / adresse">
+          <label for="pickup">Lieu de prise en charge *</label>
+          <select id="pickup" required>
+            <option value="">Sélectionner</option>
+            <option>Agence (Tiliouacadi Souk-oufla, Béjaïa)</option>
+            <option>Aéroport de Béjaïa (livraison)</option>
+            <option>Aéroport d'Alger (livraison)</option>
+            <option>Autre lieu (à préciser)</option>
+          </select>
         </div>
         <div>
           <label for="start">Début *</label>
@@ -574,7 +665,7 @@
         </div>
         <div class="full">
           <label for="message">Message (facultatif)</label>
-          <textarea id="message" placeholder="Précisions sur votre demande..."></textarea>
+          <textarea id="message" placeholder="N° de vol, heure d'arrivée ou précisions..."></textarea>
         </div>
         <div class="full">
           <button class="btn-block" type="submit">Envoyer sur WhatsApp →</button>
@@ -583,10 +674,45 @@
       </form>
     </section>
 
+    <!-- Agency Info & Contact -->
+    <section class="info-card" id="infos">
+      <h2>Informations de l'agence</h2>
+      <div class="info-list">
+        <div class="info-row">
+          <div class="ico">📍</div>
+          <div>
+            <small>Adresse de l'agence</small>
+            <strong>Tiliouacadi Souk-oufla, Béjaïa, Algérie</strong>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="ico">✈️</div>
+          <div>
+            <small>Livraison aéroports</small>
+            <strong>Aéroport de Béjaïa &amp; Aéroport d'Alger</strong>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="ico">📞</div>
+          <div>
+            <small>Téléphone &amp; WhatsApp</small>
+            <a href="tel:+213799915830"><strong>0799 915 830</strong></a>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="ico">✉️</div>
+          <div>
+            <small>E-mail</small>
+            <a href="mailto:moumouhlocation@gmail.com"><strong>moumouhlocation@gmail.com</strong></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer>
       <img src="assets/logo-moumouh-location.webp" alt="Moumouh Location">
       <div>© <span id="year"></span> MOUMOUH LOCATION — Louez. Roulez. Profitez.</div>
-      <div>Tarifs et disponibilités à confirmer auprès de l'agence.</div>
+      <div>Tiliouacadi Souk-oufla, Béjaïa, Algérie · Tarifs et disponibilités à confirmer.</div>
     </footer>
 
     <!-- Sticky Bottom Bar -->
@@ -616,7 +742,7 @@
       const n = document.getElementById('name').value.trim();
       const p = document.getElementById('phone').value.trim();
       const v = document.getElementById('vehicle').value;
-      const place = document.getElementById('pickup').value.trim();
+      const place = document.getElementById('pickup').value;
       const note = document.getElementById('formNotice');
       if (f.value < s.value) {
         note.textContent = 'La date de fin doit être postérieure ou égale à la date de début.';
