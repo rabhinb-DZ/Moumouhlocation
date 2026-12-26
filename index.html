@@ -626,7 +626,7 @@
     <!-- Booking Form -->
     <section class="booking-card" id="reservation">
       <h2>Réservation rapide</h2>
-      <p>Remplissez ce formulaire pour envoyer votre demande pré-remplie sur WhatsApp.</p>
+      <p>Remplissez ce formulaire pour envoyer votre demande pré-remplie sur WhatsApp (dates au format JJ/MM/AAAA).</p>
       <form id="bookingForm" class="form-grid">
         <div>
           <label for="name">Nom et prénom *</label>
@@ -656,11 +656,11 @@
           </select>
         </div>
         <div>
-          <label for="start">Début *</label>
+          <label for="start">Début (JJ/MM/AAAA) *</label>
           <input id="start" type="date" required>
         </div>
         <div>
-          <label for="end">Fin *</label>
+          <label for="end">Fin (JJ/MM/AAAA) *</label>
           <input id="end" type="date" required>
         </div>
         <div class="full">
@@ -669,7 +669,7 @@
         </div>
         <div class="full">
           <button class="btn-block" type="submit">Envoyer sur WhatsApp →</button>
-          <p class="note" id="formNotice">Aucun paiement en ligne. WhatsApp : +213 799 915 830</p>
+          <p class="note" id="formNotice">Aucun paiement en ligne. WhatsApp : +213 799 915 830 · contact@moumouhlocation.com</p>
         </div>
       </form>
     </section>
@@ -699,13 +699,20 @@
             <a href="tel:+213799915830"><strong>0799 915 830</strong></a>
           </div>
         </div>
+        <div class="info-row">
+          <div class="ico">✉️</div>
+          <div>
+            <small>E-mail</small>
+            <a href="mailto:contact@moumouhlocation.com"><strong>contact@moumouhlocation.com</strong></a>
+          </div>
+        </div>
       </div>
     </section>
 
     <footer>
       <img src="assets/logo-moumouh-location.webp" alt="Moumouh Location">
       <div>© <span id="year"></span> MOUMOUH LOCATION — Louez. Roulez. Profitez.</div>
-      <div>Tiliouacadi Souk-oufla, Béjaïa, Algérie · Tarifs et disponibilités à confirmer.</div>
+      <div>Tiliouacadi Souk-oufla, Béjaïa, Algérie · <a href="mailto:contact@moumouhlocation.com">contact@moumouhlocation.com</a> · Tarifs et disponibilités à confirmer.</div>
     </footer>
 
     <!-- Sticky Bottom Bar -->
@@ -730,6 +737,14 @@
     document.querySelectorAll('[data-car]').forEach(a => a.addEventListener('click', () => {
       document.getElementById('vehicle').value = a.dataset.car;
     }));
+
+    function formatDateFr(isoDate) {
+      if (!isoDate) return '';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
     document.getElementById('bookingForm').addEventListener('submit', e => {
       e.preventDefault();
       const n = document.getElementById('name').value.trim();
@@ -738,7 +753,7 @@
       const place = document.getElementById('pickup').value;
       const note = document.getElementById('formNotice');
       if (f.value < s.value) {
-        note.textContent = 'La date de fin doit être postérieure ou égale à la date de début.';
+        note.textContent = `La date de fin (${formatDateFr(f.value)}) doit être postérieure ou égale à la date de début (${formatDateFr(s.value)}).`;
         return;
       }
       const msg = [
@@ -748,8 +763,8 @@
         `Téléphone : ${p}`,
         `Véhicule : ${v}`,
         `Lieu de prise en charge : ${place || 'Non précisé'}`,
-        `Début : ${s.value}`,
-        `Fin : ${f.value}`,
+        `Début : ${formatDateFr(s.value)}`,
+        `Fin : ${formatDateFr(f.value)}`,
         `Message : ${document.getElementById('message').value.trim() || 'Aucun'}`
       ].join('\n');
       note.textContent = 'Ouverture de WhatsApp pour envoyer votre demande.';
